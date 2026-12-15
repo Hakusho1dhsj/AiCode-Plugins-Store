@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          ref: ${{ github.event.pull_request.base.ref || github.sha }}
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -42,15 +42,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GITHUB_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_BASE_REF: ${{ github.event.pull_request.base.ref }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
           PR_AUTHOR_ID: ${{ github.event.pull_request.user.id }}
         run: |
-          base="$(git rev-parse HEAD)"
+          base_ref="refs/heads/${PR_BASE_REF}"
           merge_ref="refs/pull/${PR_NUMBER}/merge"
           gh api --silent "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}"
           for attempt in {1..5}; do
+            # base.sha in the event does not advance with the base branch, so compare against the live tip.
             # Fetch the test merge as objects; never check out PR-controlled files.
-            if git fetch --no-tags --depth=2 origin "$merge_ref" &&
+            if git fetch --no-tags --depth=1 origin "$base_ref" &&
+              base="$(git rev-parse FETCH_HEAD)" &&
+              git fetch --no-tags --depth=2 origin "$merge_ref" &&
               [[ "$(git show -s --format=%P FETCH_HEAD)" == "$base $PR_HEAD" ]]; then
               break
             fi
@@ -84,7 +88,9 @@ jobs:
           fi
           candidate="$RUNNER_TEMP/pr-index.json"
           git show FETCH_HEAD:index.json > "$candidate"
-          python3 scripts/validate_index.py --index "$candidate" --base-index index.json \
+          base_index="$RUNNER_TEMP/base-index.json"
+          git show "$base:index.json" > "$base_index"
+          python3 scripts/validate_index.py --index "$candidate" --base-index "$base_index" \
             --pr-author-id "$PR_AUTHOR_ID"
       - name: Validate full index
         if: github.event_name != 'pull_request_target'
