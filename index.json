@@ -836,6 +836,25 @@
       ],
       "version": "1.0.4",
       "min_plugin_api_version": "1.0.0"
+    },
+    {
+      "id": "vanta.niang",
+      "name": {
+        "default": "Vanta Niang",
+        "zh-CN": "Vanta娘"
+      },
+      "description": {
+        "default": "VantaCode's own desktop pet: per-state transparent animation clips with procedural fallbacks, speech bubbles, draggable overlay, adjustable size.",
+        "zh-CN": "VantaCode 自研桌宠：按状态播放透明动画片段（缺片段时用待机帧叠加程序化动作），带气泡台词、可拖拽、可调大小。"
+      },
+      "author": "vanta",
+      "repository": "https://github.com/Hye-steam/Vanta-Plugins-Store",
+      "homepage": "https://github.com/Hye-steam/VantaCode",
+      "license": "MIT",
+      "tags": [
+        "ui"
+      ],
+      "version": "2.6.49"
     }
   ]
 }
