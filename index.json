@@ -854,7 +854,8 @@
       "tags": [
         "ui"
       ],
-      "version": "2.6.49"
+      "version": "2.6.49",
+      "logo": "https://raw.githubusercontent.com/Hye-steam/Vanta-Plugins-Store/main/assets/vanta.niang.png"
     },
     {
       "id": "vanta.gateway",
