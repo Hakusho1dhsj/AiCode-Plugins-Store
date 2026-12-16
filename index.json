@@ -874,7 +874,8 @@
         "provider",
         "integration"
       ],
-      "version": "1.0.184"
+      "version": "1.0.184",
+      "logo": "https://raw.githubusercontent.com/Hye-steam/Vanta-Plugins-Store/main/assets/vanta.gateway.png"
     }
   ]
 }
