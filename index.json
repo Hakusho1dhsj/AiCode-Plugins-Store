@@ -855,6 +855,27 @@
       ],
       "version": "1.0.185",
       "logo": "https://raw.githubusercontent.com/Hye-steam/Vanta-Plugins-Store/main/assets/vanta.gateway.png"
+    },
+    {
+      "id": "lcs.skill-market",
+      "name": {
+        "default": "Skill Market",
+        "zh-CN": "技能市场"
+      },
+      "description": {
+        "default": "Search AI skills across SkillHub, ClaudeSkills.club, skills.sh and GitHub, preview SKILL.md, translate English skills into Chinese, and install a skill into ~/.aicode/skills with one tap so the next chat session can use it.",
+        "zh-CN": "跨站搜索 AI 技能：接入腾讯 SkillHub、ClaudeSkills.club、skills.sh 与 GitHub 四个技能站，关键词搜索、查看 SKILL.md 预览，内置英译中翻译（自动翻译描述与正文），一键安装到本应用的全局技能目录（~/.aicode/skills），新开会话即可使用。"
+      },
+      "author": "lcs",
+      "repository": "https://github.com/Hakusho1dhsj/wuziqi",
+      "logo": "https://raw.githubusercontent.com/Hakusho1dhsj/wuziqi/aicode-plugins/lcs.skill-market/icons/icon.png",
+      "license": "MIT",
+      "tags": [
+        "skill",
+        "tool",
+        "ui"
+      ],
+      "version": "1.1.0"
     }
   ]
 }
